@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengü'ye 💗</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,serif;overflow-x:hidden;background:linear-gradient(135deg,#ffd6e7,#ff9fc9);color:#8d174c}
+  .screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;position:relative;overflow:hidden}
+  .panel{position:relative;z-index:2;width:min(680px,100%);padding:30px 22px;border:1px solid #ffffffb8;border-radius:28px;background:#fff8fcdd;box-shadow:0 15px 50px #a82b6540;backdrop-filter:blur(8px)}
+  h1{font-size:clamp(28px,7vw,44px);margin:0 0 18px}
+  p{font-size:clamp(17px,4.2vw,21px);line-height:1.65;white-space:pre-line}
+  button{border:0;border-radius:999px;padding:14px 26px;font-size:19px;font-weight:bold;cursor:pointer;box-shadow:0 7px 18px #a82b6530;transition:transform .25s, padding .25s, font-size .25s}
+  .primary{background:linear-gradient(135deg,#ff4f9a,#ed247b);color:white}
+  .secondary{background:#fff;color:#d62979;border:1px solid #ff9ac4}
+  .buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+  #noBtn{transform-origin:center}
+  .hidden{display:none!important}
+  .heart{position:fixed;z-index:5;pointer-events:none;bottom:-50px;color:#ff267f;animation:rise var(--duration,4s) linear forwards;text-shadow:0 3px 12px #ff3c8b55}
+  @keyframes rise{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translateY(-115vh) rotate(540deg) scale(1.5);opacity:0}}
+  .fall{position:fixed;z-index:8;pointer-events:none;top:-50px;animation:fall var(--duration,3s) linear forwards}
+  @keyframes fall{to{transform:translateY(115vh) rotate(720deg);opacity:.15}}
+  .glow{animation:glow 1.3s ease-in-out infinite alternate}
+  @keyframes glow{from{filter:drop-shadow(0 0 3px #ff4f9a)}to{filter:drop-shadow(0 0 15px #ff1680)}}
+  #loveText{font-family:Arial,sans-serif}
+  .tiny{font-size:14px;opacity:.75;margin-top:18px}
+</style>
+</head>
+<body>
+<section class="screen" id="start">
+  <div class="panel">
+    <div style="font-size:55px" class="glow">💗</div>
+    <h1>Senin için küçük bir sürprizim var...</h1>
+    <button class="primary" id="seeBtn">GÖR 💗</button>
+  </div>
+</section>
+
+<section class="screen hidden" id="question">
+  <div class="panel">
+    <div style="font-size:48px">🥹💞</div>
+    <h1>Ebuyu seviyor musun?</h1>
+    <div class="buttons">
+      <button class="primary" id="yesBtn">Evet 💗</button>
+      <button class="secondary" id="noBtn">Hayır 🙈</button>
+    </div>
+    <div class="tiny">Doğru cevabı biliyorsun... 💕</div>
+  </div>
+</section>
+
+<section class="screen hidden" id="message">
+  <div class="panel">
+    <div style="font-size:44px">💗💗💗</div>
+    <h1>Biricik Bengü'mmm</h1>
+    <p id="loveText">Aşkımmm çok özür dilerim birtanemmm
+Bengümm benimmm sana zaman ayıramadıysam özür dilerim güzel kızımm
+Ama aşkımmm sürekli konuşuyoruzz zaten birbirimizden başka sürekli konuşacağımız kimse yokkk yinede çok konuşuyoruz veee gerçekten çok mutlu ediyor beni hayatımın anlamı özür dilerim bebeğimmm bazen yazamıyorum evet sürekli annem babam diyip yemeğe felan gidiyorum ama sana asla yalan söylemiyorum gerçekten öyle yapıyorum aşkımm sana daha fazla vakit ayırıcammm🫶🏻💗🤍</p>
+    <button class="primary" id="loveBtn">Seni seviyorumm 💗</button>
+    <div class="tiny" id="lastLine"></div>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+function heart(x, y, falling=false){
+  const el=document.createElement('div');
+  el.className=falling?'fall':'heart';
+  el.textContent=['💗','💖','💕','❤️','🤍'][Math.floor(Math.random()*5)];
+  el.style.left=(x ?? Math.random()*100)+'%';
+  el.style.fontSize=(18+Math.random()*34)+'px';
+  el.style.setProperty('--duration',(2.2+Math.random()*3.4)+'s');
+  if(!falling) el.style.bottom='-45px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6500);
+}
+function burst(count=80){
+  for(let i=0;i<count;i++) setTimeout(()=>heart(),i*45);
+}
+$('seeBtn').addEventListener('click',()=>{
+  $('start').classList.add('hidden');
+  burst(115);
+  setTimeout(()=>$('question').classList.remove('hidden'),1900);
+});
+let noCount=0;
+$('noBtn').addEventListener('click',()=>{
+  noCount++;
+  if(noCount>=4){
+    $('noBtn').textContent='Evet 💗';
+    $('noBtn').className='primary';
+    $('noBtn').onclick=showMessage;
+    $('yesBtn').classList.add('hidden');
+    return;
+  }
+  const scale=Math.max(.25,1-noCount*.22);
+  $('noBtn').style.transform=`scale(${scale})`;
+  $('noBtn').style.padding=`${14-noCount*2}px ${26-noCount*4}px`;
+  $('noBtn').textContent=['Hayır 🙈','Emin misin? 🥺','Bir daha düşün 💞','Son kararın mı?'][noCount];
+});
+function showMessage(){
+  $('question').classList.add('hidden');
+  $('message').classList.remove('hidden');
+  burst(95);
+}
+$('yesBtn').addEventListener('click',showMessage);
+$('loveBtn').addEventListener('click',()=>{
+  burst(180);
+  for(let i=0;i<110;i++) setTimeout(()=>heart(Math.random()*100,true),i*24);
+  $('lastLine').textContent='Ben de seni çok seviyorum Bengümm! 💗🤍';
+  $('loveBtn').textContent='Sonsuza kadar 💞';
+});
+</script>
+</body>
+</html>
